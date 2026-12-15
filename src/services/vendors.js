@@ -1,4 +1,4 @@
-import { collection, doc, onSnapshot, writeBatch } from 'firebase/firestore'
+import { collection, doc, onSnapshot, writeBatch, query, where } from 'firebase/firestore'
 import { db } from '../firebase.js'
 
 // Every subscribe function returns an unsubscribe function for useEffect cleanup
@@ -14,6 +14,17 @@ export function subscribeToVendor(vendorId, onData, onError) {
   return onSnapshot(
     doc(db, 'vendors', vendorId),
     (snap) => onData(snap.exists() ? { id: snap.id, ...snap.data() } : null),
+    onError,
+  )
+}
+
+// Personal feature (digit 1): filter the menu in the query itself.
+export function subscribeToMenuByCategory(vendorId, category, onData, onError) {
+  const menuRef = collection(db, 'vendors', vendorId, 'menu')
+  const q = category === 'All' ? menuRef : query(menuRef, where('category', '==', category))
+  return onSnapshot(
+    q,
+    (snapshot) => onData(snapshot.docs.map((d) => ({ id: d.id, vendorId, ...d.data() }))),
     onError,
   )
 }

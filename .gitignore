@@ -3,4 +3,4 @@ dist
 .env.local
 .firebase
 *.log
-apikey.txt
+.txt

@@ -13,6 +13,17 @@ export function useLocalStorage(key, initialValue) {
     }
   })
 
+  // Bila key bertukar (guest ↔ uid), baca semula nilai untuk key baru
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(key)
+      setValue(saved !== null ? JSON.parse(saved) : initialValue)
+    } catch {
+      setValue(initialValue)
+    }
+  }, [key])
+
+
   useEffect(() => {
     try {
       localStorage.setItem(key, JSON.stringify(value))

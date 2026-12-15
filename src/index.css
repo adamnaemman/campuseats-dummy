@@ -112,3 +112,10 @@ a.card:hover { border-color: var(--green-light); }
 .filter-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
 .filter-btn { padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid #c5cbd3; background: #fff; cursor: pointer; font: inherit; font-size: 0.85rem; }
 .filter-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+/* OrderStatus */
+.status-steps { display: flex; gap: 0.4rem; list-style: none; padding: 0; flex-wrap: 
+wrap; }
+.status-steps li { padding: 0.15rem 0.6rem; border-radius: 999px; background: 
+#eef0f3; font-size: 0.8rem; }
+.status-steps li.done { background: var(--green); color: #fff; }

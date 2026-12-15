@@ -5,7 +5,6 @@ import { useLocalStorage } from '../hooks/useLocalStorage.js'
 // No more passing cart props through Header, pages and lists (prop drilling).
 export function CartProvider({ children }) {
   const [cart, setCart] = useLocalStorage('campuseats-cart', [])
-  const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
 
   function addToCart(item) {
     setCart((prev) => {
@@ -25,26 +24,17 @@ export function CartProvider({ children }) {
     )
   }
 
-  function removeFromCart(itemId) {
-    setCart((prev) => prev.filter((line) => line.item.id !== itemId))
+  function clearCart() {
+    setCart([])
   }
 
-  function placeOrder(details) {
-    const order = {
-      id: `ord-${Date.now()}`,
-      createdAt: new Date().toISOString(),
-      ...details,
-      lines: cart,
-      total: cart.reduce((sum, line) => sum + line.item.price * line.qty, 0),
-    }
-    setOrders((prev) => [order, ...prev])
-    setCart([])
-    return order
+  function removeFromCart(itemId) {
+    setCart((prev) => prev.filter((line) => line.item.id !== itemId))
   }
 
   const count = cart.reduce((sum, line) => sum + line.qty, 0)
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
 
-  const value = { cart, orders, count, total, addToCart, changeQty, removeFromCart, placeOrder }
+  const value = { cart, orders, count, total, addToCart, changeQty, removeFromCart, clearCart }
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

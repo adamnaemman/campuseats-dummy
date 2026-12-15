@@ -119,3 +119,9 @@ wrap; }
 .status-steps li { padding: 0.15rem 0.6rem; border-radius: 999px; background: 
 #eef0f3; font-size: 0.8rem; }
 .status-steps li.done { background: var(--green); color: #fff; }
+
+/* OrderAction */
+.order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem;
+  align-items: center; margin-top: 0.6rem; }
+.order-actions input { width: auto; }
+.btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }

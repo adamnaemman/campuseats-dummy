@@ -4,14 +4,15 @@ import { useAuth } from '../hooks/useAuth.js'
 
 function Header() {
   const { count } = useCart()
-  const { user, logout } = useAuth()
-  const navigate = useNavigate()
+  const { user, logout } = useAuth() // Added
+  const navigate = useNavigate() // Added
 
-  async function handleLogout() {
-    await logout()
-    navigate('/')
+  async function handleLogout() { // Added
+    await logout() // Added
+    navigate('/') // Added
   }
 
+  // Added span and button tag
   return (
     <header className="header">
       <NavLink to="/" className="logo-link"><h1 className="logo">CampusEats</h1></NavLink>

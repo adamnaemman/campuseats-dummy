@@ -8,3 +8,14 @@
 ### What I rejected:- It proposed moving the feature into a new `src/features/category-filter/` folder. I rejected that because the course structure is `components/`, `hooks/`, `context/`, `pages/`, and the feature is only about 15 lines.
 ### Why:- Because I can explain every line where it stands, and the demonstrator can find the feature in the file the lab sheet gives.
 ### One thing the AI got wrong and how I fixed it:- Its first version lost the saved category after a refresh. The hook read `localStorage` only once on mount, so while Firebase was still answering, the key was `ce-category-guest`; when the key changed to `ce-category-<uid>`, the write effect saved the guest value ("All") into the user's key and wiped "Mochi". I caught it by testing a clean URL after refresh; I fixed it by adding a `useEffect` on `[key]` that re-reads storage, placed before the write effect.
+
+## Week 6-
+### Tool(s):- DeepSeek v4.1 Flash through Hermes Agent
+### What I asked for:- I asked it to guide me through Lab 6 step by step (services layer, onSnapshot hooks, placing orders in a batch, live order status, update and cancel) and to explain each line while I typed and tested it myself in the browser.
+### What I kept:- The lab sheet structure: a services layer with subscribe functions, useVendors / useVendor / useMyOrders on onSnapshot, placeOrders with writeBatch, OrderStatus, OrderActions, and the dev-only /seed page.
+### What I changed:- I kept my Week 5 category filter and moved it into the Firestore query (subscribeToMenuByCategory with where('category','==',cat)), so the buttons now come from the vendor's categories array. I also fixed useLocalStorage to re-read when its key changes.
+### What I rejected:- It suggested sorting in Firestore with orderBy; I kept the JavaScript sort inside the snapshot callback because where() + orderBy() on another field needs a composite index.
+### Why:- Because the lab sheet warns about the index and sorting in JS keeps the query simple.
+### One thing the AI got wrong and how I fixed it:- Its snippet for the vendor page drop-in forgot the useSearchParams import and the category argument, which gave a white page (ReferenceError). I added the import and passed category into useVendor(id, category).
+
+

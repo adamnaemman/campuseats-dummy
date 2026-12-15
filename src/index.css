@@ -125,3 +125,7 @@ wrap; }
   align-items: center; margin-top: 0.6rem; }
 .order-actions input { width: auto; }
 .btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
+
+/* Dashboard */
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.card.row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }

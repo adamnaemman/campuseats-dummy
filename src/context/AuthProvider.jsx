@@ -16,6 +16,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true) // true until Firebase tells us who is signed in
 
+  // Listen, don't ask: runs once on load and on every sign-in /sign-out.
   useEffect(() => {
     // onAuthStateChanged fires once on load and again on every sign-in or sign-out.
     // It returns an unsubscribe function, which is exactly what an effect cleanup needs.
@@ -23,7 +24,7 @@ export function AuthProvider({ children }) {
       setUser(firebaseUser)
       setLoading(false)
     })
-    return unsubscribe
+    return unsubscribe // cleanup: stop listening
   }, [])
 
   async function register(name, email, password) {
@@ -33,6 +34,8 @@ export function AuthProvider({ children }) {
   }
 
   function login(email, password) {
+    // TODO 1: return signInWithEMailAndPassword()
+     // Hint: it takes auth, email, password (same order as Part A).
     return signInWithEmailAndPassword(auth, email, password)
   }
 
@@ -41,6 +44,8 @@ export function AuthProvider({ children }) {
   }
 
   function logout() {
+    // TODO2: return signOut(...) 
+    // Hint: it only needs auth.
     return signOut(auth)
   }
 

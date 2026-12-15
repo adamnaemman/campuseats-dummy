@@ -35,6 +35,6 @@ export function CartProvider({ children }) {
   const count = cart.reduce((sum, line) => sum + line.qty, 0)
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
 
-  const value = { cart, orders, count, total, addToCart, changeQty, removeFromCart, clearCart }
+  const value = { cart, count, total, addToCart, changeQty, removeFromCart, clearCart }
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

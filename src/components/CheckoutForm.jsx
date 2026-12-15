@@ -16,7 +16,7 @@ function validate(values) {
 }
 
 // A CONTROLLED form: every input's value comes from state, and every change updates state.
-function CheckoutForm({ onPlaceOrder }) {
+function CheckoutForm({ defaultName = '', onPlaceOrder }) {
   const [values, setValues] = useState({ name: defaultName, mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
 

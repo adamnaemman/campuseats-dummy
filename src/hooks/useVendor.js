@@ -3,8 +3,7 @@ import { subscribeToVendor, subscribeToMenu } from '../services/vendors.js'
  
 // One vendor plus its menu, both live. Two listeners, so two cleanups.
 export function useVendor(vendorId) {
-  const [vendor, setVendor] = useState(undefined) // undefined = loading, null = not 
-found
+  const [vendor, setVendor] = useState(undefined) // undefined = loading, null = not found
   const [menu, setMenu] = useState([])
   const [error, setError] = useState(null)
  

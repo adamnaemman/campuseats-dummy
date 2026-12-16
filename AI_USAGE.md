@@ -27,4 +27,14 @@
 ### Why:- Because a link is enough for the feature and the course forbids the paid Blaze plan.
 ### One thing the AI got wrong and how I fixed it:- When testing the rules in the Playground, my update test on users/{uid} gave "Null value error" because the new Playground does not let me set the existing document data, so resource.data.role was null. I tested the role escalation with a create simulation instead (writing role: admin was denied by the create rule), and confirmed the same denial with a menu update test.
 
+## Week 8-
+### Tool(s):- DeepSeek v4.1 Flash through Hermes Agent
+### What I asked for:- I asked it to guide me through Lab 8: finding wasted re-renders (memo, useCallback, useMemo, lazy loading), writing tests with Vitest and React Testing Library, deploying to Firebase Hosting, and moving my category filter into a pure function.
+### What I kept:- The lab sheet's test structure (arrange, act, assert), the three test files (validation, MenuItemCard, ProtectedRoute), the lazy pages in App.jsx with Suspense in Layout.jsx, and the firebase.json with the firestore rules line.
+### What I changed:- My Week 6 category filter still uses the Firestore query, and I added a pure filterByCategory function in src/features.js and wrapped the filtered list in useMemo in VendorPage. I also moved the items mapping before the loading/error returns so the hook order stays the same.
+### What I rejected:- I did not split the 828 kB main bundle into more chunks or change chunkSizeWarningLimit; the lazy pages are enough for now and the warning is just about React and the Firebase SDK.
+### Why:- The lab only asks for the dashboard and admin to be separate chunks, and splitting Firebase further would be extra work not required this week.
+### One thing the AI got wrong and how I fixed it:- When I copied a test from the PDF, a comment ("records its calls") was wrapped onto a second line without //, so "calls" became code and the test crashed with "calls is not defined". It also did not notice I had pasted an extra it(...) line inside the existing it(...), so Vitest said a test function cannot be inside another test. I removed the extra it line and put the comment back on one line.
+
+
 

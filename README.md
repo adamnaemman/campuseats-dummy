@@ -1,4 +1,5 @@
 # CampusEats: Week 5 starter (BICS 3301)
+**Live URL:** https://campuseat-dummy.web.app
 
 The end-of-Week-5 CampusEats app: everything from Weeks 1–4 (custom hooks, cart context,
 routing) plus Firebase Authentication (register, log in with email or Google, log out,
